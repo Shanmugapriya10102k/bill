@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Agriculture Billing Software</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#e9f5e9;
+}
+
+.bill-container{
+    width:1000px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border:2px solid green;
+}
+
+.shop{
+    text-align:center;
+}
+
+.shop h2{
+    color:green;
+}
+
+.bill-info{
+    margin-top:15px;
+    display:flex;
+    justify-content:space-between;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table,th,td{
+    border:1px solid black;
+}
+
+th,td{
+    padding:8px;
+    text-align:center;
+}
+
+button{
+    margin-top:10px;
+    padding:6px 10px;
+}
+
+.total-section{
+    margin-top:20px;
+    width:300px;
+    float:right;
+}
+
+.total-section input{
+    width:100%;
+    margin:3px 0;
+}
+
+.bottom{
+    clear:both;
+    margin-top:30px;
+}
+
+.proverb{
+    text-align:center;
+    margin-top:50px;
+    font-style:italic;
+    color:green;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bill-container">
+
+<div class="shop">
+<h2>GREEN FARM AGRO SHOP</h2>
+<p>12 Market Street, Agriculture Nagar</p>
+<p>Phone: 9876543210</p>
+</div>
+
+<div class="bill-info">
+<div>
+Bill No: <input type="text" id="billno">
+</div>
+
+<div>
+Date: <input type="date" id="date">
+Time: <input type="time" id="time">
+</div>
+</div>
+
+<table id="productTable">
+<tr>
+<th>S.No</th>
+<th>Product Name</th>
+<th>Rate</th>
+<th>Quantity</th>
+<th>Amount</th>
+</tr>
+</table>
+
+<button onclick="addRow()">Add Product</button>
+<button onclick="calculateTotal()">Calculate</button>
+
+<div class="total-section">
+
+Total <input type="text" id="total">
+
+SGST (9%) <input type="text" id="sgst">
+
+CGST (9%) <input type="text" id="cgst">
+
+Round Off <input type="text" id="round">
+
+Grand Total <input type="text" id="grand">
+
+Received Amount <input type="text" id="received" onkeyup="balance()">
+
+Balance Amount <input type="text" id="balance">
+
+</div>
+
+<div class="bottom"></div>
+
+<div class="proverb">
+"Farmers are the backbone of the nation."
+</div>
+
+</div>
+
+<script>
+
+let count=1;
+
+function addRow(){
+
+let table=document.getElementById("productTable");
+
+let row=table.insertRow();
+
+row.insertCell(0).innerHTML=count;
+
+row.insertCell(1).innerHTML="<input type='text'>";
+
+row.insertCell(2).innerHTML="<input type='number' class='rate'>";
+
+row.insertCell(3).innerHTML="<input type='number' class='qty'>";
+
+row.insertCell(4).innerHTML="<input type='number' class='amount'>";
+
+count++;
+
+}
+
+function calculateTotal(){
+
+let rates=document.getElementsByClassName("rate");
+let qtys=document.getElementsByClassName("qty");
+let amounts=document.getElementsByClassName("amount");
+
+let total=0;
+
+for(let i=0;i<rates.length;i++){
+
+let amt=rates[i].value * qtys[i].value;
+
+amounts[i].value=amt;
+
+total+=amt;
+
+}
+
+document.getElementById("total").value=total;
+
+let sgst=total*0.09;
+let cgst=total*0.09;
+
+document.getElementById("sgst").value=sgst;
+document.getElementById("cgst").value=cgst;
+
+let grand=total+sgst+cgst;
+
+let round=Math.round(grand)-grand;
+
+document.getElementById("round").value=round.toFixed(2);
+
+document.getElementById("grand").value=Math.round(grand);
+
+}
+
+function balance(){
+
+let received=document.getElementById("received").value;
+let grand=document.getElementById("grand").value;
+
+document.getElementById("balance").value=received-grand;
+
+}
+
+</script>
+
+</body>
+</html>
